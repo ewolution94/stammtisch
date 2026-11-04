@@ -1,15 +1,22 @@
 // Sounds, made on the spot with Web Audio: no files, no third parties. Off by default (the user,
-// 2026-10-12), switched on per device in Settings (`stammtisch:sound`). A browser only plays sound after a tap, so the context starts
-// on the first pointer or key press. On a call each device plays its own.
+// 2026-10-12), switched on per device in Settings (`stammtisch:sound`); a device that hasn't switched
+// them takes Dashboard's value when the owner set one (src/lib/defaults.ts). A browser only plays
+// sound after a tap, so the context starts on the first pointer or key press. On a call each device
+// plays its own.
+
+import { readConfig } from '../../vendor/ewo/elements/config-client.js';
+import { soundsFor } from './defaults';
 
 const KEY = 'stammtisch:sound';
 
 function stored() {
+  let saved: string | null = null;
   try {
-    return localStorage.getItem(KEY) === 'on';
+    saved = localStorage.getItem(KEY);
   } catch {
-    return false;
+    // storage blocked: the default
   }
+  return soundsFor(saved, readConfig().sounds);
 }
 
 export const sound = $state({ on: stored() });
