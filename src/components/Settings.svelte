@@ -103,7 +103,12 @@
         {/if}
         {#if view?.game}
           {@const id = view.game.id}
-          <button class="btn quiet howto" type="button" onclick={() => (onclose(), (ui.guide = id))}>{t('guideOf', { game: t(`game_${id}`) })}</button>
+          <!-- The way to the rules mid-game, as Stichle's guide row: a book, the title, a chevron (plans/text-like-controls.md). -->
+          <button class="guide" type="button" onclick={() => (onclose(), (ui.guide = id))}>
+            <svg class="book" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="2" /><path d="M10 9h4M10 13h4" /></svg>
+            <span class="name"><b>{t('guideOf', { game: t(`game_${id}`) })}</b><small>{t('guideSteps')}</small></span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
         {/if}
         {#if error}<p class="error" role="alert">{error}</p>{/if}
       </section>
@@ -170,8 +175,59 @@
   .feedback:has(ewo-feedback:not(:defined)) {
     display: none;
   }
-  .howto {
-    align-self: flex-start;
+  .guide {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--paper-2);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (hover: hover) {
+    .guide:hover {
+      background: color-mix(in srgb, var(--paper-2) 80%, var(--line));
+    }
+  }
+  .guide .name {
+    flex: 1;
+    min-width: 0;
+  }
+  .guide b {
+    font: 700 16px/1.2 var(--display);
+    font-variant-numeric: lining-nums;
+  }
+  .guide .name small {
+    font-size: 12px;
+    color: var(--mute);
+  }
+  .guide .book {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    padding: 6px;
+    border-radius: 50%;
+    background: var(--paper);
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .guide .chev {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: var(--mute);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   section {
     display: flex;
