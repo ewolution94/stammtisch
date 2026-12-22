@@ -50,7 +50,7 @@ Herz, Schellen; the Unter, Ober and König as paper cuts, the numbers in letterp
 - **`server/rooms.mjs`**: the rooms (adapted from Stichle's `game.mjs`): codes, seats, the host,
   the lobby's settings, a game played deal after deal through the match, the clock per move, bots and
   the absent, one view per page. `api.mjs` (JSON moves, SSE views), `server.mjs` (the production
-  server, no dependencies).
+  server, on Folio's shared one in `vendor/ewo/server`: change that in Folio; no dependencies).
 - **`src/`**: the page (Svelte 5), adapted from Stichle's: `lib/deck.js` (the German deck, drawn in
   code), `components/MauTable`, `TrickTable` (Doppelkopf and Skat, with `DokoPanel` and
   `SkatPanel`), `DurakTable`, `Hand`, `Trick`, `DealEnd`, `ScoreSheet`, `Final`, `Lobby`, `Guide`.
