@@ -14,6 +14,9 @@ services:
     image: ghcr.io/ewolution94/stammtisch:latest
     container_name: stammtisch
     restart: unless-stopped
+    # Memory and memory plus swap: past it only this container restarts (plans/threat-model.md).
+    mem_limit: 256m
+    memswap_limit: 256m
     ports:
       # The port from the workspace's registry (development/.claude/skills/portainer/ports.json).
       - "6500:6500"
