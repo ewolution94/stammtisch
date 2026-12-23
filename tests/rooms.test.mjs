@@ -19,7 +19,7 @@ test('a room: the host makes it, others join by its code, everyone sees the same
   assert.equal(t.pages[0].view.phase, 'lobby');
   assert.equal(t.pages[0].view.settings.game, 'doppelkopf');
   assert.equal(t.pages[0].view.order.length, 3);
-  assert.equal(t.pages[1].view.host, t.host.player);
+  assert.equal(t.pages[1].view.host, t.host.id);
   assert.deepEqual(rooms.info(t.code), { code: t.code, phase: 'lobby', game: 'doppelkopf', players: 3, full: false });
   refused(() => rooms.join('ZZZZ', { name: 'X' }), 'no-room');
   refused(() => rooms.create({ name: '' }), 'name');
@@ -58,7 +58,7 @@ test('bots in three ranks: the table’s rank is every bot’s, the host sets on
   t.act(t.host, 'bot', { add: true });
   assert.equal(bots()[2].level, 'master', 'a new bot comes at the table’s rank');
   refused(() => t.act(t.host, 'bot', { player: bots()[0].id, level: 'grandmaster' }), 'level');
-  refused(() => t.act(t.host, 'bot', { player: t.seats[1].player, level: 'master' }), 'no-player');
+  refused(() => t.act(t.host, 'bot', { player: t.seats[1].id, level: 'master' }), 'no-player');
   refused(() => t.act(t.seats[1], 'bot', { player: bots()[0].id, level: 'apprentice' }), 'not-host');
   // A human's page never shows a rank.
   assert.ok(t.pages[0].view.players.filter((p) => !p.bot).every((p) => !('level' in p)));

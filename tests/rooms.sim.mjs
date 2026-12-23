@@ -53,7 +53,7 @@ test('a finished deal: its result waits for everyone’s "next", then the next d
   assert.ok(g.readyBy > clock.now());
   t.act(t.seats[0], 'next');
   assert.equal(t.pages[0].view.game.phase, 'scored', 'still waiting for the other');
-  assert.deepEqual(t.pages[1].view.game.ready, [t.seats[0].player]);
+  assert.deepEqual(t.pages[1].view.game.ready, [t.seats[0].id]);
   t.act(t.seats[1], 'next');
   assert.equal(t.pages[0].view.game.phase, 'deal');
   assert.equal(t.pages[0].view.game.match.counted, 1);
