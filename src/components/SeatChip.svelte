@@ -55,7 +55,7 @@
 <div class="seat" class:active class:me class:narrow class:onboard={board} class:gone={gone || (player && !player.online)}>
   <div class="face">
     {#if player}<Avatar avatar={player.avatar} size={board ? 24 : narrow ? 30 : 36} />{/if}
-    {#if dealer}<span class="dealer" title={t('dealer')} aria-label={t('dealer')}></span>{/if}
+    {#if dealer}<span class="dealer" role="img" title={t('dealer')} aria-label={t('dealer')}></span>{/if}
   </div>
   <div class="info">
     <span class="who">

@@ -90,6 +90,16 @@
     return move(m);
   }
 
+  // "Keep" takes the place of "Draw" under your thumb. Cards are tapped twice, so a double tap comes
+  // naturally here: its second tap mustn't keep the card before you've seen it.
+  let drawnAt = 0;
+  $effect(() => {
+    if (deal?.drawn) drawnAt = performance.now();
+  });
+  function keep(e: Event) {
+    if (performance.now() - drawnAt > 600) void move({ type: 'pass' }, e).catch(() => {});
+  }
+
   let pileEl: HTMLDivElement | undefined = $state();
   let pileWidth = $state(90);
   /** Where a card lies on the discard pile (the kit's stackPlace): a little off-centre and askew, by its place in the pile. */
@@ -201,7 +211,7 @@
         {@const at = laidAt(card, (deal?.piled ?? 0) - (deal?.pile.length ?? 0) + i)}
         <span class="laid" style:translate="{at.dx.toFixed(1)}px {at.dy.toFixed(1)}px" style:rotate="{at.r.toFixed(1)}deg" style:z-index={i}><Card id={card} /></span>
       {/each}
-      {#if deal?.wish}<span class="wish" aria-label={t('mauWishTop', { suit: suitName(deal.wish) })}>{@html signSvg(deal.wish)}</span>{/if}
+      {#if deal?.wish}<span class="wish" role="img" aria-label={t('mauWishTop', { suit: suitName(deal.wish) })}>{@html signSvg(deal.wish)}</span>{/if}
       {#if deal?.penalty}<span class="penalty">+{deal.penalty}</span>{/if}
     </div>
   </div>
@@ -234,7 +244,7 @@
 {#snippet actions()}
   <div class="actions">
     {#if myTurn && deal?.drawn}
-      <button class="btn paper small" type="button" onclick={(e) => void move({ type: 'pass' }, e).catch(() => {})}>{t('mauKeep')}</button>
+      <button class="btn paper small" type="button" onclick={keep}>{t('mauKeep')}</button>
     {:else if myTurn && deal}
       <button class="btn paper small" type="button" onclick={(e) => void move({ type: 'draw' }, e).catch(() => {})}>{deal.penalty ? t('mauDrawN', { n: deal.penalty }) : t('mauDraw')}</button>
     {/if}

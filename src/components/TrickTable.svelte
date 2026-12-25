@@ -328,7 +328,7 @@
 
 {#snippet openHand()}
   {#if skat?.open && skat.declarer !== null && skat.declarer !== mine}
-    <div class="open" aria-label={t('skatOpen', { name: nameAt(skat.declarer) })}>
+    <div class="open" role="group" aria-label={t('skatOpen', { name: nameAt(skat.declarer) })}>
       {#each keyed(skat.open) as c (c.key)}<span class="mini"><Card id={c.id} /></span>{/each}
     </div>
   {/if}
@@ -355,7 +355,7 @@
       <!-- The Skat lies on the table, face down, the whole deal (Skat only); who sits this deal out. -->
       <div class="desk-side">
         {#if skat && deal && skat.phase !== 'done'}
-          <span class="desk-pile small" aria-label={t('skatLies')}>
+          <span class="desk-pile small" role="img" aria-label={t('skatLies')}>
             <span class="c b1"><Card back /></span>
             <span class="c b2"><Card back /></span>
           </span>

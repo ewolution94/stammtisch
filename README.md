@@ -156,6 +156,7 @@ npm run dev          # the whole app on one port (6410): the game server runs in
 npm test             # the unit tests: the engines, the bots, the match and the rooms on fixed deals (CI runs these)
 npm run test:sim     # the simulated games: whole deals and matches by bots and random players (local only)
 npm run check        # svelte-check
+node ../folio/e2e/run.mjs stammtisch          # the browser tests (tests/e2e/app.mjs), local only, with Folio's checkout next door
 npm run build && npm start -- --port 6411    # the production server with the built page
 node tools/qa.mjs http://localhost:6411      # one person and bots at each game in WebKit, 390 px
 node tools/ladder.mjs skat 300               # the ranks against each other over many deals

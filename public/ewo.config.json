@@ -2,8 +2,47 @@
   "app": "stammtisch",
   "version": 1,
   "settings": {
-    "lang": { "family": true, "default": "de" },
-    "sounds": { "family": true }
+    "lang": {
+      "family": true,
+      "default": "de"
+    },
+    "sounds": {
+      "family": true
+    }
   },
-  "notices": []
+  "notices": [
+    {
+      "note": "A double tap on Re or Kontra in Doppelkopf makes one call, not two.",
+      "title": {
+        "en": "One tap, one call",
+        "de": "Ein Tipp, eine Ansage"
+      },
+      "body": {
+        "de": "Doppelt auf „Re“ oder „Kontra“ getippt? Es bleibt jetzt bei der einen Ansage, „keine 90“ kommt nicht mehr aus Versehen dazu."
+      },
+      "href": "/"
+    },
+    {
+      "note": "In Mau-Mau, a double tap on Draw leaves you the choice to play the card you drew.",
+      "title": {
+        "en": "Draw, then decide",
+        "de": "Ziehen, dann entscheiden"
+      },
+      "body": {
+        "de": "Doppelt auf „Ziehen“ getippt? Du siehst die gezogene Karte jetzt erst und entscheidest, ob du sie spielst oder behältst."
+      },
+      "href": "/"
+    },
+    {
+      "note": "Come back to a table on a slow connection and your seat and your hand are still yours.",
+      "title": {
+        "en": "Your seat waits for you",
+        "de": "Dein Platz wartet auf dich"
+      },
+      "body": {
+        "de": "Kommst du mit langsamer Verbindung an einen Tisch zurück, behältst du deinen Platz und deine Karten."
+      },
+      "href": "/"
+    }
+  ]
 }

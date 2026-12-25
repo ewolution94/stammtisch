@@ -29,7 +29,7 @@
   {@const count = Math.min(held(spot.seat), max)}
   <div class="spot" style:left="{spot.x}px" style:top="{spot.y}px" style:--w="{spot.w}px">
     {@render chip(spot)}
-    <span class="held" aria-label={label?.(spot.seat)} aria-hidden={label ? undefined : 'true'}>
+    <span class="held" role={label ? 'img' : undefined} aria-label={label?.(spot.seat)} aria-hidden={label ? undefined : 'true'}>
       {#each { length: count } as _, k (k)}<i style:--k={k - (count - 1) / 2}></i>{/each}
     </span>
   </div>

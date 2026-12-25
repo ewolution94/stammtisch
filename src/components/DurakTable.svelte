@@ -174,7 +174,7 @@
 {/snippet}
 
 {#snippet stockOf()}
-  <div class="stock" aria-label={t('durakStock', { n: deal?.stock ?? 0 })}>
+  <div class="stock" role="img" aria-label={t('durakStock', { n: deal?.stock ?? 0 })}>
     {#if deal && (deal.stock > 0 || deal.trumpCard)}
       <span class="trumpcard" class:last={deal.stock <= 1}><Card id={deal.trumpCard} /></span>
       {#if deal.stock > 1}<span class="back"><Card back /></span>{/if}
@@ -251,7 +251,7 @@
     {#snippet right()}
       <!-- What went off ("bito"), face down: everyone saw it go. -->
       {#if deal && deal.discard > 0}
-        <div class="desk-off" aria-label={t('durakOff', { n: deal.discard })}>
+        <div class="desk-off" role="img" aria-label={t('durakOff', { n: deal.discard })}>
           <span class="offpile">
             <span class="back b1"><Card back /></span>
             <span class="back b2"><Card back /></span>

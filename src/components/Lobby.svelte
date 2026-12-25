@@ -213,14 +213,13 @@
     class:away={!p.online}
     type={tappable ? 'button' : undefined}
     onclick={tappable ? () => tapPlayer(p) : undefined}
-    role={tappable ? undefined : 'listitem'}
   >
     {#if chair !== null}<span class="chair display">{chair}</span>{/if}
     <Avatar avatar={p.avatar} size={30} />
     <span class="name">{p.name}</span>
     {#if p.id === view.me}<small>{t('you')}</small>{/if}
     {#if p.id === view.host}<small>{t('host')}</small>{/if}
-    {#if p.bot}{@const level = levelIn(game, p.level)}<small class="rank"><span class="sr-only">{t('bot')}: </span><BotRank {level} decorative />{t(`level_${level}`)}</small>{:else if !p.online}<small>{t('away')}</small>{/if}
+    {#if p.bot}{@const level = levelIn(game, p.level)}<small class="rank"><span class="sr-only">{t('bot')}: </span><BotRank {level} decorative /><span class="word">{t(`level_${level}`)}</span></small>{:else if !p.online}<small>{t('away')}</small>{/if}
     <!-- A tap opens something here: your seal, or for the host the player's sheet (plans/text-like-controls.md). -->
     {#if tappable}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>{/if}
   </svelte:element>
@@ -260,7 +259,7 @@
       <span class="label">{seated.length}/{MAX}</span>
     </div>
     <div class="chairs" role="list">
-      {#each seated as p, i (p.id)}{@render playerRow(p, i + 1)}{/each}
+      {#each seated as p, i (p.id)}<div class="li" role="listitem">{@render playerRow(p, i + 1)}</div>{/each}
       {#each { length: Math.max(0, Math.min(MAX, Math.max(range.min, seated.length + 1)) - seated.length) } as _, i (i)}
         <div class="empty" role="listitem"><span class="chair display">{seated.length + i + 1}</span>{t('freeChair')}</div>
       {/each}
@@ -281,7 +280,7 @@
     {#if watching.length}
       <span class="label">{t('watching')}</span>
       <div class="chairs" role="list">
-        {#each watching as p (p.id)}{@render playerRow(p, null)}{/each}
+        {#each watching as p (p.id)}<div class="li" role="listitem">{@render playerRow(p, null)}</div>{/each}
       </div>
     {/if}
   </section>
@@ -391,6 +390,7 @@
 <style>
   .lobby {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
     max-width: 520px;
     margin: 8px auto 0;
@@ -496,6 +496,11 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
+  }
+  /* A row fills its list item. */
+  .li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
   .player,
   .empty {
@@ -664,5 +669,15 @@
     flex-direction: column;
     gap: 14px;
     padding-bottom: 8px;
+  }
+  /* On a phone the rank as its lozenges alone, so the names stay readable. */
+  @media (max-width: 479px) {
+    .rank .word {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
   }
 </style>

@@ -36,6 +36,15 @@
   const others = $derived(choices.filter((c) => c.kind !== 'solo' && c.kind !== 'healthy'));
   /** The next announcement you may make (the lowest level open to you). */
   const nextCall = $derived(deal.options.length ? deal.options[0] : null);
+  // The next call takes the last one's place ("Re", then "keine 90"), and a call can't be taken back: the
+  // second tap of a double tap makes none.
+  let callAt = 0;
+  $effect(() => {
+    if (nextCall !== null) callAt = performance.now();
+  });
+  const call = (level: number) => (e: Event) => {
+    if (performance.now() - callAt > 600) void decide({ type: 'announce', level }, e).catch(() => {});
+  };
   const send = (move: Record<string, unknown>) => (e: Event) => void decide(move, e).catch(() => {});
 </script>
 
@@ -87,7 +96,7 @@
 
 {#if deal.phase === 'play' && nextCall !== null && deal.party}
   <div class="calls">
-    <button class="btn call {deal.party}" type="button" onclick={send({ type: 'announce', level: nextCall })}>
+    <button class="btn call {deal.party}" type="button" onclick={call(nextCall)}>
       {callName(deal.party, nextCall)}
     </button>
   </div>

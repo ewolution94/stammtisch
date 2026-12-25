@@ -72,7 +72,7 @@
   let width = $state(360);
   let sel: string | null = $state(null);
   /** The card in the air: still drawn here until it has landed, but out of the fan. */
-  let air = $state<{ key: string; id: string; transform: string; landed: boolean } | null>(null);
+  let air = $state<{ key: string; id: string; transform: string; landed: boolean; taken?: boolean } | null>(null);
   let shaking: string | null = $state(null);
   /** The card under a finger that's dragging it, and where it is. */
   let drag = $state<Dragged | null>(null);
@@ -121,6 +121,14 @@
   // Landed, and the server's hand no longer has it: from now on it's the table's to draw.
   $effect(() => {
     if (air?.landed && !items.some((c) => c.key === air!.key)) air = null;
+  });
+  // The server has taken it, and a later hand holds it again (dealt anew while the connection was gone):
+  // back into the fan, or it would hang over the table and keep the hand shut.
+  let seen: string[] = [];
+  $effect(() => {
+    const news = cards !== seen;
+    seen = cards;
+    if (news && air?.landed && air.taken && items.some((c) => c.key === air!.key)) air = null;
   });
   /** Drawn in a steady order, so the card in the air keeps its element (and its transition). */
   const list = $derived(air && !items.some((c) => c.key === air!.key) ? [...items, { id: air.id, key: air.key }] : items);
@@ -200,6 +208,7 @@
     sel = null;
     try {
       await onplay(id);
+      if (air?.key === key) air = { ...air, taken: true };
     } catch {
       air = null;
       flying('', 0);
@@ -224,15 +233,17 @@
   }
 
   // The keyboard (the desktop table): a number plays that card, the arrows lift the next one, Enter
-  // plays the lifted card. Never while you type, or while a sheet, the guide or a dialog is open.
+  // plays the lifted card. Never while you type, or while a sheet, the guide, a card held up or a dialog
+  // is open; a key held down counts once.
   $effect(() => {
     if (!hotkeys) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
       const at = e.target instanceof Element ? e.target : null;
       if (at?.closest('input, textarea, select, [contenteditable]')) return;
-      if (document.querySelector('ewo-sheet[open], ewo-guide[open], dialog[open], .veil')) return;
+      if (document.querySelector('ewo-sheet[open], ewo-guide[open], dialog[open], .veil, .stage')) return;
       if (/^[0-9]$/.test(e.key)) {
+        if (e.repeat) return;
         const key = keys[e.key === '0' ? 9 : Number(e.key) - 1];
         if (!key || air) return;
         e.preventDefault();
@@ -242,7 +253,7 @@
         e.preventDefault();
         const now = sel ? keys.indexOf(sel) : -1;
         sel = keys[e.key === 'ArrowRight' ? (now + 1) % keys.length : now <= 0 ? keys.length - 1 : now - 1];
-      } else if (e.key === 'Enter' && sel && (!at || at === document.body)) {
+      } else if (e.key === 'Enter' && !e.repeat && sel && (!at || at === document.body)) {
         e.preventDefault();
         tryPlay(sel);
       }
