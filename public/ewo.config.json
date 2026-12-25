@@ -11,6 +11,7 @@
     }
   },
   "notices": [
+    {"note": "A double tap on “End the game” only asks: the game goes on until you say yes.", "title": {"en": "A double tap doesn't end the game", "de": "Doppeltipp beendet keine Partie"}, "body": {"de": "Ein Doppeltipp auf „Partie beenden“ fragt nur noch nach: Die Partie läuft weiter, bis du Ja sagst."}, "href": "/"},
     {
       "note": "A double tap on Re or Kontra in Doppelkopf makes one call, not two.",
       "title": {
