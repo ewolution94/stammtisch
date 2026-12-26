@@ -209,6 +209,27 @@ export default {
       await tap();
       await t.until(() => views[0].game.deal.piled > piled, 'the card gone');
     },
+    'a card held up closes with a tap beside it, not with one on it': async (t) => {
+      const { tb, views } = await myMove(t);
+      const page = await at(t, tb, 0, t.PHONE);
+      await page.locator(HAND).first().waitFor();
+      await t.still(page);
+      const held = views[0].game.deal.hand.length;
+      const b = await middle(page.locator(HAND).last());
+      await page.mouse.move(b.x, b.y);
+      await page.mouse.down();
+      await page.locator('.stage').waitFor();
+      await page.mouse.up();
+      await page.waitForTimeout(400);
+      assert.equal(await page.locator('.stage').count(), 1, 'the hold that opened it closed it');
+      const big = await middle(page.locator('.stage .big'));
+      await page.mouse.click(big.x, big.y);
+      await page.waitForTimeout(300);
+      assert.equal(await page.locator('.stage').count(), 1, 'a tap on the card closed it');
+      await page.mouse.click(12, big.y);
+      await page.locator('.stage').waitFor({ state: 'detached' });
+      assert.equal(views[0].game.deal.hand.length, held, 'the tap played a card');
+    },
     'Durak speaks of “Done” only while the button is there': async (t) => {
       const tb = await table(t.base, { people: ['Anna', 'Ben', 'Cem'], start: true, settings: { game: 'durak' } });
       const views = await sit(t.base, tb);

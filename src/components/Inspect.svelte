@@ -1,7 +1,8 @@
 <!--
   A card held up to look at: big, on a dark stage, tilting with the phone (src/lib/tilt.ts; iOS asks
   once, from the hold that opened it), with a finger, or towards the mouse, the foil moving with
-  the light. Opened by holding a card in your hand.
+  the light. Opened by holding a card in your hand; closed with the button, Escape, or a tap anywhere
+  around the card (as in Yksi and Stichle).
 -->
 <script lang="ts">
   import { nameOf } from '../lib/deck';
@@ -15,12 +16,26 @@
   $effect(() => {
     if (card) closeButton?.focus();
   });
+
+  // A tap around the card closes it: one that starts and ends there (the hold that opened the view
+  // ends over it too, and mustn't close it again).
+  let aside = false;
+  const around = (e: Event) => !(e.target instanceof Element && e.target.closest('.big, button'));
 </script>
 
 <svelte:window onkeydown={(e) => card && e.key === 'Escape' && onclose()} />
 
 {#if card}
-  <div class="stage" role="dialog" aria-modal="true" aria-label={nameOf(card, i18n.lang)}>
+  <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+  <div
+    class="stage"
+    role="dialog"
+    aria-modal="true"
+    aria-label={nameOf(card, i18n.lang)}
+    tabindex="-1"
+    onpointerdown={(e) => (aside = around(e))}
+    onclick={(e) => aside && around(e) && onclose()}
+  >
     <div class="top">
       <span class="name">{nameOf(card, i18n.lang)}</span>
       <button class="btn paper small" type="button" bind:this={closeButton} onclick={onclose}>{t('close')}</button>
