@@ -136,6 +136,10 @@ html {
   background-attachment: fixed;
   overflow-x: clip;
 }
+/* Not while the focus is in the bar itself: the page would jump by the padding. */
+html:has(header.bar:focus-within) {
+  scroll-padding-top: 0;
+}
 
 /* The baize: blue-green felt on a mahogany rail with brass studs, the lamp's light in the middle. */
 .felt {
