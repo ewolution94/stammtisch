@@ -143,14 +143,15 @@ export default {
     for (const [k, tb] of Object.entries(all)) if (k !== 'empty') for (const [key, v] of Object.entries(seatOf(tb.seats[0]))) this.seed[key] = v;
     return all;
   },
+  align: ['.bar', 'main'],
   pages: [
     { name: 'home', path: '/', ready: '.home h1' },
     { name: 'join', path: (d) => `/${d.empty.code}`, ready: '.join h1', offline: false },
     { name: 'lobby', path: (d) => `/${d.lobby.code}`, ready: '.lobby .player', offline: false },
-    { name: 'mau-mau', path: (d) => `/${d.maumau.code}`, ready: HAND, offline: false },
-    { name: 'doppelkopf', path: (d) => `/${d.doko.code}`, ready: HAND, offline: false },
-    { name: 'skat', path: (d) => `/${d.skat.code}`, ready: HAND, offline: false },
-    { name: 'durak', path: (d) => `/${d.durak.code}`, ready: HAND, offline: false },
+    { name: 'mau-mau', align: 'the table fills the screen', path: (d) => `/${d.maumau.code}`, ready: HAND, offline: false },
+    { name: 'doppelkopf', align: 'the table fills the screen', path: (d) => `/${d.doko.code}`, ready: HAND, offline: false },
+    { name: 'skat', align: 'the table fills the screen', path: (d) => `/${d.skat.code}`, ready: HAND, offline: false },
+    { name: 'durak', align: 'the table fills the screen', path: (d) => `/${d.durak.code}`, ready: HAND, offline: false },
     { name: 'the end', path: (d) => `/${d.end.code}`, ready: '.final .standings li', offline: false },
   ],
   storage: [

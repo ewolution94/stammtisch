@@ -11,6 +11,7 @@
     }
   },
   "notices": [
+    {"note": "On a wide screen, the header lines up with the page below it.", "title": {"en": "The header lines up", "de": "Die Kopfzeile sitzt richtig"}, "body": {"de": "Auf einem breiten Bildschirm steht die Kopfzeile jetzt genau über der Seite statt außen am Rand."}, "href": "/"},
     {"note": "A card you hold up closes with a tap beside it.", "title": {"en": "Tap beside the big card", "de": "Neben die große Karte tippen"}, "body": {"de": "Hältst du eine Karte groß ins Licht, schließt sie jetzt auch ein Tipp daneben. Den Knopf gibt es weiterhin."}, "href": "/"},
     {"note": "Durak only mentions “Done” while you can say it.", "title": {"en": "Durak: “Done” at the right time", "de": "Durak: „Fertig“ zur rechten Zeit"}, "body": {"de": "Solange noch eine Karte zu stechen ist, steht da jetzt nur, dass du schon nachlegen kannst. „Fertig“ kommt erst mit seinem Knopf."}, "href": "/"},
     {"note": "A double tap on “End the game” only asks: the game goes on until you say yes.", "title": {"en": "A double tap doesn't end the game", "de": "Doppeltipp beendet keine Partie"}, "body": {"de": "Ein Doppeltipp auf „Partie beenden“ fragt nur noch nach: Die Partie läuft weiter, bis du Ja sagst."}, "href": "/"},

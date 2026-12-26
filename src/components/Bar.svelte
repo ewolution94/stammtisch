@@ -47,7 +47,8 @@
     justify-content: space-between;
     gap: 16px;
     height: var(--bar-h);
-    padding: 0 var(--gutter);
+    /* On a wide monitor its content lines up with the page's column, not with the screen's edges. */
+    padding: 0 max(var(--gutter), (100% - var(--page)) / 2 + var(--gutter));
     background: color-mix(in oklab, var(--wood-2) 92%, transparent);
     border-bottom: 1px solid transparent;
     color: var(--on-cloth);
