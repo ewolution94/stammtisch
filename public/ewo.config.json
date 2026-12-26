@@ -11,6 +11,7 @@
     }
   },
   "notices": [
+    {"note": "Durak only mentions “Done” while you can say it.", "title": {"en": "Durak: “Done” at the right time", "de": "Durak: „Fertig“ zur rechten Zeit"}, "body": {"de": "Solange noch eine Karte zu stechen ist, steht da jetzt nur, dass du schon nachlegen kannst. „Fertig“ kommt erst mit seinem Knopf."}, "href": "/"},
     {"note": "A double tap on “End the game” only asks: the game goes on until you say yes.", "title": {"en": "A double tap doesn't end the game", "de": "Doppeltipp beendet keine Partie"}, "body": {"de": "Ein Doppeltipp auf „Partie beenden“ fragt nur noch nach: Die Partie läuft weiter, bis du Ja sagst."}, "href": "/"},
     {
       "note": "A double tap on Re or Kontra in Doppelkopf makes one call, not two.",

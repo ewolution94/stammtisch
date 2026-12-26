@@ -131,8 +131,9 @@
       return deal.table.some((p) => !p.defense) ? t('durakDefendYou') : t('durakDefendedYou');
     }
     if (!deal.table.length) return deal.attacker === mine ? t('durakLeadYou') : t('durakLeadOther', { name: nameAt(deal.attacker) });
-    if (deal.taking) return t('durakTakingOther', { name: nameAt(deal.defender) });
-    return can('attack') ? t('durakThrowYou') : t('durakDefendOther', { name: nameAt(deal.defender) });
+    // “Done” is only spoken of while its button is there: not with a card still to beat, nor after it.
+    if (deal.taking) return t(can('pass') ? 'durakTakingOther' : 'durakTakes', { name: nameAt(deal.defender) });
+    return can('attack') ? t(can('pass') ? 'durakThrowYou' : 'durakMayThrow') : t('durakDefendOther', { name: nameAt(deal.defender) });
   });
 
   const dealNo = $derived(dealNumber(game));

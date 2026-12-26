@@ -209,6 +209,23 @@ export default {
       await tap();
       await t.until(() => views[0].game.deal.piled > piled, 'the card gone');
     },
+    'Durak speaks of “Done” only while the button is there': async (t) => {
+      const tb = await table(t.base, { people: ['Anna', 'Ben', 'Cem'], start: true, settings: { game: 'durak' } });
+      const views = await sit(t.base, tb);
+      const page = await at(t, tb, 0, t.PHONE);
+      const has = (type) => views[0].game.deal?.moves?.some((m) => m.type === type);
+      const seen = { early: false, done: false };
+      const look = async (key, status, button) => {
+        await page.locator('p.status').getByText(status).waitFor();
+        assert.equal(await page.getByRole('button', { name: 'Done', exact: true }).count(), button, key);
+        seen[key] = true;
+      };
+      for (let i = 0; i < 12 && !(seen.early && seen.done); i++) {
+        await playUntil(tb, views, ([v]) => v.game.phase === 'deal' && has('attack') && views[0].game.deal.table.length > 0 && !views[0].game.deal.taking && !seen[has('pass') ? 'done' : 'early']);
+        await (has('pass') ? look('done', 'or say “Done”', 1) : look('early', 'You can throw in already.', 0));
+      }
+      assert.deepEqual(seen, { early: true, done: true });
+    },
     'dragging a card onto the pile with the mouse': async (t) => {
       const { tb, views } = await myMove(t);
       const page = await at(t, tb);
