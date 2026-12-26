@@ -395,6 +395,31 @@
     max-width: 520px;
     margin: 8px auto 0;
   }
+  /* On a wide screen two columns: the table and its players, then the game and its rules with Deal right
+     below them. The last row takes what the players are taller by, so the right column keeps its spacing. */
+  @media (min-width: 1100px) {
+    .lobby {
+      grid-template: auto auto auto 1fr / repeat(2, minmax(0, 1fr));
+      column-gap: 20px;
+      align-items: start;
+      max-width: none;
+    }
+    .lobby > .roomcard,
+    .lobby > .pick {
+      grid-row: 1;
+      align-self: stretch;
+    }
+    .lobby > .pick {
+      grid-column: 2;
+    }
+    .lobby > .seats {
+      grid-area: 2 / 1 / span 3;
+    }
+    .lobby > .setup,
+    .lobby > .go {
+      grid-column: 2;
+    }
+  }
   .roomcard,
   .seats,
   .setup,

@@ -127,6 +127,8 @@
 }
 
 html {
+  /* What takes the focus scrolls clear of the sticky bar (tabbing backwards put it underneath). */
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + var(--bar-h) + 12px);
   background-color: #150d09;
   background-image:
     radial-gradient(120% 80% at 50% 0%, #3a2416, #120a07 70%),
